@@ -1,0 +1,214 @@
+.page {
+  min-height: 100vh;
+  padding: 24px 32px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.sub {
+  font-size: 12px;
+  color: var(--text3);
+  letter-spacing: 0.06em;
+}
+
+/* Grid - single card centered for prototype */
+.grid {
+  display: flex;
+  justify-content: center;
+}
+
+/* Card */
+.card {
+  position: relative;
+  width: 320px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow: hidden;
+  transition: border-color 0.4s;
+}
+
+.card[data-on="true"] {
+  border-color: var(--accent2);
+}
+
+.card[data-on="true"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0,255,157,0.07), transparent 70%);
+  pointer-events: none;
+}
+
+/* Top row */
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pumpId {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--text3);
+  text-transform: uppercase;
+}
+
+.indicator {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--offline);
+  transition: color 0.3s;
+}
+
+.indicator[data-on="true"] {
+  color: var(--online);
+}
+
+.indicatorDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.indicator[data-on="true"] .indicatorDot {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(0,255,157,0.5); }
+  70%  { box-shadow: 0 0 0 8px rgba(0,255,157,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,255,157,0); }
+}
+
+/* Mid */
+.cardMid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pumpLabel {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.pumpDesc {
+  font-size: 12px;
+  color: var(--text3);
+  letter-spacing: 0.04em;
+}
+
+/* Buttons */
+.cardBottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn {
+  padding: 12px 0;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  color: var(--text3);
+  transition: all 0.2s;
+}
+
+.btn:not(:disabled):hover {
+  background: var(--border2);
+  color: var(--text);
+}
+
+.btn[data-variant="on"][data-active="true"] {
+  background: rgba(0,255,157,0.12);
+  border-color: var(--online);
+  color: var(--online);
+}
+
+.btn[data-variant="off"][data-active="true"] {
+  background: rgba(255,61,90,0.12);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Ring decoration */
+.ring {
+  position: absolute;
+  bottom: -60px;
+  right: -60px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  opacity: 0.4;
+  transition: border-color 0.4s, opacity 0.4s;
+  pointer-events: none;
+}
+
+.ring[data-on="true"] {
+  border-color: var(--online);
+  opacity: 0.25;
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Note */
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent3);
+  border-radius: 4px;
+  padding: 14px 16px;
+  font-size: 12px;
+  color: var(--text3);
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+.noteIcon {
+  color: var(--accent3);
+  flex-shrink: 0;
+  font-size: 13px;
+}

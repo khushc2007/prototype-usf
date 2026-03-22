@@ -1,0 +1,62 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 52px;
+  background: rgba(8, 12, 16, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brandMark {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+.brandName span {
+  color: var(--accent);
+}
+
+.links {
+  display: flex;
+  gap: 4px;
+}
+
+.link {
+  padding: 6px 14px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  border-radius: 3px;
+  transition: color 0.2s, background 0.2s;
+  font-weight: 500;
+}
+
+.link:hover {
+  color: var(--text2);
+  background: var(--surface2);
+}
+
+.link.active {
+  color: var(--accent);
+  background: rgba(0, 212, 255, 0.08);
+}
